@@ -16,6 +16,7 @@ app.use(morgan('dev'));
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 app.use('/', resumeRouter);
+app.use('/api', resumeRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
