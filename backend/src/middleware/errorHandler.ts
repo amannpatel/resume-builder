@@ -1,6 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
 
-import { isProduction } from '../config/env';
 import { AppError } from '../utils/appError';
 
 export const notFoundHandler = (
@@ -18,18 +17,21 @@ export const errorHandler = (
   _next: NextFunction
 ): void => {
   const appError = err instanceof AppError ? err : new AppError('Internal server error');
+  const statusCode = appError.statusCode ?? 500;
+  const isClientError = statusCode >= 400 && statusCode < 500;
+
+  if (!isClientError) {
+    // Ensure server-side visibility without leaking implementation details to clients.
+    console.error('[Resume Builder] Unexpected error:', err);
+  }
 
   const responseBody: Record<string, unknown> = {
-    message: appError.message,
+    message: isClientError ? appError.message : 'Something went wrong. Please try again later.',
   };
 
-  if (appError.details) {
+  if (isClientError && appError.details) {
     responseBody.details = appError.details;
   }
 
-  if (!isProduction && err instanceof Error && err.stack) {
-    responseBody.stack = err.stack;
-  }
-
-  res.status(appError.statusCode ?? 500).json(responseBody);
+  res.status(statusCode).json(responseBody);
 };

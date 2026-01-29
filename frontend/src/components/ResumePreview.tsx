@@ -6,10 +6,10 @@ interface ResumePreviewProps {
 }
 
 const ResumePreview = ({ data, downloadUrl }: ResumePreviewProps) => (
-  <section className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-white/5 to-white/0 p-6 text-white shadow-neon">
-    <p className="text-sm uppercase tracking-[0.35em] text-white/50">Live Preview</p>
-    <h3 className="mt-2 text-3xl font-semibold">{data.name || 'Your Name'}</h3>
-    <div className="mt-1 text-sm text-white/70">
+  <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-slate-900">
+    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Live preview</p>
+    <h3 className="mt-2 text-2xl font-semibold">{data.name || 'Your Name'}</h3>
+    <div className="mt-1 text-sm text-slate-600">
       <p>{data.email || 'email@example.com'}</p>
       <p>{data.phone || '(123) 456-7890'}</p>
       <p>{data.address || 'City, Country'}</p>
@@ -17,22 +17,22 @@ const ResumePreview = ({ data, downloadUrl }: ResumePreviewProps) => (
 
     <div className="mt-6 space-y-4">
       <div>
-        <h4 className="text-lg font-semibold text-aurora">Education</h4>
-        <ul className="mt-2 space-y-1 text-sm text-white/80">
+        <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Education</h4>
+        <ul className="mt-2 space-y-1 text-sm text-slate-700">
           {data.education.map((item, index) => (
-            <li key={`edu-${index}`}>{`${item.degree || 'Degree'} · ${item.institution || 'Institution'} · ${
-              item.year || 'Year'
-            }`}</li>
+            <li key={`edu-${index}`}>
+              {(item.degree || 'Degree') + ' · ' + (item.institution || 'Institution') + ' · ' + (item.year || 'Year')}
+            </li>
           ))}
         </ul>
       </div>
       <div>
-        <h4 className="text-lg font-semibold text-aurora">Work Experience</h4>
-        <ul className="mt-2 space-y-1 text-sm text-white/80">
+        <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Experience</h4>
+        <ul className="mt-2 space-y-1 text-sm text-slate-700">
           {data.workExperience.map((item, index) => (
-            <li key={`work-${index}`}>{`${item.jobTitle || 'Job Title'} · ${item.company || 'Company'} · ${
-              item.years || 'Years'
-            }`}</li>
+            <li key={`work-${index}`}>
+              {(item.jobTitle || 'Job Title') + ' · ' + (item.company || 'Company') + ' · ' + (item.years || 'Years')}
+            </li>
           ))}
         </ul>
       </div>
@@ -43,14 +43,12 @@ const ResumePreview = ({ data, downloadUrl }: ResumePreviewProps) => (
         href={downloadUrl}
         target="_blank"
         rel="noreferrer"
-        className="mt-6 inline-flex w-full justify-center rounded-full bg-aurora px-4 py-2 font-semibold text-midnight transition hover:bg-white"
+        className="mt-6 inline-flex w-full justify-center rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
       >
-        Download Latest PDF
+        Download latest PDF
       </a>
     ) : (
-      <p className="mt-6 rounded-full border border-white/10 px-4 py-2 text-center text-xs uppercase tracking-[0.2em] text-white/60">
-        PDF link appears after generation
-      </p>
+      <p className="mt-6 text-xs text-slate-500">Generate the resume to receive the download link.</p>
     )}
   </section>
 );
