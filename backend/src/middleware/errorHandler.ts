@@ -16,9 +16,11 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ): void => {
-  const appError = err instanceof AppError ? err : new AppError('Internal server error');
+  const isOperationalError = err instanceof AppError;
+  const appError = isOperationalError ? err : new AppError('Internal server error');
   const statusCode = appError.statusCode ?? 500;
   const isClientError = statusCode >= 400 && statusCode < 500;
+  const shouldExposeMessage = isClientError || isOperationalError;
 
   if (!isClientError) {
     // Ensure server-side visibility without leaking implementation details to clients.
@@ -26,7 +28,9 @@ export const errorHandler = (
   }
 
   const responseBody: Record<string, unknown> = {
-    message: isClientError ? appError.message : 'Something went wrong. Please try again later.',
+    message: shouldExposeMessage
+      ? appError.message
+      : 'Something went wrong. Please try again later.',
   };
 
   if (isClientError && appError.details) {
